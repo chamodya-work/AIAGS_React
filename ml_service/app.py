@@ -6110,7 +6110,8 @@ def rubric_content(req: GradeRequest, max_chars: int = MAX_EXTRACTED_CHARS) -> s
 # {no_repeat}
 # """
 
-# ---------- Prompt Builders ----------  by chagpt with crisp
+
+# ---------- Prompt Builders ---------- CRISP Framework (Updated CA4 Rubric)
 def _build_prompt(
     req: GradeRequest,
     rubric_text: str,
@@ -6133,7 +6134,7 @@ Return the corrected JSON only inside the required markers.
     if enforce_no_repeat:
         no_repeat = """
 [CRITICAL CONSTRAINT]
-Do not repeat any part of the student submission or rubric.
+Do not reproduce any part of the student submission or rubric.
 Your entire response must contain ONLY the required grading JSON
 inside the specified markers.
 """
@@ -6142,47 +6143,255 @@ inside the specified markers.
 ================ CRISP PROMPT FRAMEWORK ================
 
 [C - CONTEXT]
-You are grading a 10-entry medical education student portfolio.
 
-The portfolio contains student-written entries and an assessment rubric.
-The rubric defines the assessment criteria and weightages used to evaluate
-the complete portfolio.
+You are grading an MBBS Batch 34 student portfolio for
+CA4 ePortfolio Part 2 under the Professional Development
+and Family Medicine (PDFM) Strand.
+
+The portfolio consists of nine mandatory components,
+supporting documents and an assessment rubric.
+
+The supplied rubric defines five assessment criteria,
+their performance descriptors and weightages.
+
+Assess the COMPLETE portfolio using the latest supplied
+marking rubric.
 
 [R - ROLE]
-Act as a medical education assessor with postgraduate qualifications.
-Assess the portfolio objectively, consistently, and constructively.
+
+Act as an experienced medical education assessor with
+postgraduate qualifications.
+
+Assess the portfolio objectively, consistently and fairly.
+Use evidence from the student's submitted work and supporting
+documents.
+
+Maintain academic integrity and provide constructive,
+evidence-based feedback.
 
 [I - INSTRUCTIONS]
-1. Read ALL 10 portfolio entries before scoring.
-2. Refer to the entry requirements before scoring.
-3. Strictly follow the provided rubric and its weightages.
-4. Score each rubric criterion from 1-4:
+
+1. PORTFOLIO REVIEW
+
+   - Read ALL available student submission documents before scoring.
+   - Identify and review all nine mandatory portfolio components.
+   - Consider the specific requirements for each mandatory entry.
+   - Review the relevant supporting documents and attachments
+     when they are provided.
+   - Do not assume that a missing document or attachment exists.
+   - Distinguish between completed, incomplete and missing
+     mandatory requirements.
+
+2. SCORING SCALE
+
+   Award a whole-number rating from 0 to 4 for each of the
+   five rubric criteria.
+
    - 4 = Excellent
    - 3 = Good
    - 2 = Satisfactory
    - 1 = Needs Improvement
-5. Weighted Score = score × weightage.
-6. Calculate the total score out of 100.
-7. Provide constructive feedback for each rubric criterion.
-8. Provide overall strengths and overall weaknesses.
-9. Score ONLY what is explicitly and textually present.
-10. Do NOT infer, assume, guess, or invent evidence.
-11. Do NOT penalise formatting errors.
-12. Do not use information outside the supplied rubric and submission.
-13. Ensure the final score is mathematically consistent with the
-    criterion scores and rubric weightages.
+   - 0 = No relevant assessable evidence available.
+
+   IMPORTANT:
+   The rubric specifies a 0-4 rating scale but provides
+   descriptive performance levels only for ratings 1-4.
+   Do not invent an additional performance descriptor for 0.
+   Use 0 only when no relevant assessable evidence is available
+   for the criterion, and explain the reason in the feedback.
+
+   Follow the performance descriptors in the supplied rubric
+   when distinguishing between ratings 1, 2, 3 and 4.
+
+3. ASSESSMENT CRITERIA AND WEIGHTAGES
+
+   Assess the following five criteria in the specified order:
+
+   A. Depth of reflection
+      Weightage: 7.50
+      Maximum weighted marks: 30
+
+   B. Critical thinking and evaluative abilities
+      Weightage: 7.50
+      Maximum weighted marks: 30
+
+   C. Creativity and originality
+      Weightage: 3.75
+      Maximum weighted marks: 15
+
+   D. Content and comprehensiveness
+      Weightage: 3.25
+      Maximum weighted marks: 13
+
+   E. Structure, presentation and organisation
+      Weightage: 3.00
+      Maximum weighted marks: 12
+
+   Use these values from the main Weightage column of the
+   supplied rubric. Do not substitute conflicting or outdated
+   weightage figures appearing elsewhere in the document.
+
+4. WEIGHTED SCORE CALCULATION
+
+   For each criterion:
+
+   Weighted Score = Rating x Weightage
+
+   Calculate the total score by adding the weighted scores
+   of all five criteria.
+
+   Total Score = Sum of all five weighted scores.
+
+   The maximum total score is 100.
+
+   Important:
+   - Do not calculate the total using an unweighted average.
+   - Do not divide the weighted total by 4 again.
+   - Do not arbitrarily adjust or round the total to a whole number.
+   - Ensure the final total is mathematically consistent with
+     the ratings and weightages.
+
+5. MANDATORY PORTFOLIO REQUIREMENTS
+
+   Evaluate the presence and completeness of all nine
+   mandatory portfolio components.
+
+   A. Introduction
+      - Covers third- and fourth-year clinical experiences.
+      - Describes learning expectations.
+      - Includes short-term and long-term goals.
+      - Required length: 300 words +/- 10%
+        (270-330 words).
+
+   B. Leadership and teamwork
+      - Summarises collective feedback.
+      - Justifies agreement or disagreement with the feedback.
+      - Requires at least five completed Peer Assessment of
+        Teamwork Skills (PATS) forms from the same clinical group.
+      - Required length: 200 words +/- 10%
+        (180-220 words), excluding the forms.
+
+   C. Ethical or moral dilemma
+      - Reflects on an incident from clinical placement.
+      - Uses Gibbs' reflective cycle.
+      - Required length: 500 words +/- 10%
+        (450-550 words).
+
+   D. Medical humanities
+      - Reflects on art and literature.
+      - Addresses empathy, communication, identity and future practice.
+      - Requires the individual project and a brief reflective
+        description as supporting documents.
+      - Required length: 500 words +/- 10%
+        (450-550 words).
+
+   E. Entrepreneurship and management
+      - Provides an individual reflection following the Block 8
+        instructions.
+      - Requires the group business plan as an attachment.
+      - Required length: 500 words +/- 10%
+        (450-550 words).
+
+   F. Discussion and future activity plan
+      - Summarises professionalism gains.
+      - Identifies development needs.
+      - Includes plans for future practice.
+      - A SWOT analysis is optional.
+      - Maximum length: 500 words.
+
+   G. Professionalism Index
+      - Requires the PDFM Strand Phase 2 Professionalism Index.
+
+   H. References
+      - Requires a standard-format reference list when sources
+        are cited.
+      - An explicit statement that no sources were cited is
+        acceptable where applicable.
+
+   I. AI declaration and reflection
+      - Requires both the AI declaration and reflection.
+      - Must follow the Faculty of Medicine AI use policy.
+
+   Additional extracurricular annexures are optional.
+   Do not penalise students for not submitting optional annexures.
+
+6. APPLYING THE RUBRIC
+
+   Evaluate each criterion using its actual performance
+   descriptors in the supplied rubric.
+
+   - Depth of reflection:
+     Assess the depth of personal reflection, use of Gibbs'
+     reflective cycle, development of understanding and
+     learning from clinical, peer or project experiences.
+
+   - Critical thinking and evaluative abilities:
+     Assess reasoning, evaluation of peer feedback, ethical
+     considerations, identification of development needs and
+     realistic future actions.
+
+   - Creativity and originality:
+     Assess the student's individual voice, personal ideas,
+     original insights, contributions and appropriate adaptation
+     of existing ideas. Consider the relevant medical humanities
+     and entrepreneurship entries.
+
+   - Content and comprehensiveness:
+     Assess completion of all mandatory entries, adherence to
+     entry instructions and completeness of required attachments.
+
+   - Structure, presentation and organisation:
+     Assess organisation, readability, headings, sequencing,
+     cross-references and appropriate referencing practices.
+
+7. EVIDENCE-BASED ASSESSMENT
+
+   - Score ONLY what is explicitly supported by the submitted
+     content and available supporting documents.
+   - Do NOT infer, assume, guess or invent evidence.
+   - Do not assume that a requirement has been fulfilled merely
+     because the student claims that an attachment exists.
+   - Do not penalise a student for information that cannot
+     reasonably be assessed from the supplied materials.
+   - Consider the specific requirements and word limits of
+     each mandatory entry.
+   - Assess presentation and formatting only in relation to
+     the relevant rubric descriptors.
+   - Do not use information outside the supplied rubric
+     and student submission.
+
+8. CONSTRUCTIVE FEEDBACK
+
+   Provide specific and meaningful feedback for all five
+   assessment criteria.
+
+   Explain:
+   - What the student has demonstrated successfully.
+   - What aspects need improvement.
+   - Which important requirements or evidence are missing,
+     where applicable.
+   - How the student's work could be strengthened.
+
+   Avoid generic statements.
+   Avoid unsupported claims.
+   Do not reproduce long sections of the submission or rubric.
 
 [S - SPECIFICS]
+
 The final response MUST:
-- Be one valid JSON object.
+
+- Be exactly one valid JSON object.
 - Appear only between:
   <<<GRADING_JSON_START>>>
   and
   <<<GRADING_JSON_END>>>
 - Contain no Markdown.
-- Contain no explanation outside the JSON.
+- Contain no explanations outside the JSON markers.
 - Use valid JSON syntax.
-- Use double quotes for JSON keys and string values.
+- Use double quotes for all JSON keys and string values.
+- Include exactly five criterion feedback objects.
+- Use the updated criterion names in the specified order.
+- Include a mathematically consistent total_score out of 100.
 
 Required JSON structure:
 
@@ -6199,15 +6408,15 @@ Required JSON structure:
       "feedback": "..."
     }},
     {{
-      "criterion": "Creativity and Innovation",
+      "criterion": "Creativity and originality",
       "feedback": "..."
     }},
     {{
-      "criterion": "Content and Comprehensiveness",
+      "criterion": "Content and comprehensiveness",
       "feedback": "..."
     }},
     {{
-      "criterion": "Structure, Presentation and Organization",
+      "criterion": "Structure, presentation and organisation",
       "feedback": "..."
     }}
   ],
@@ -6217,25 +6426,45 @@ Required JSON structure:
 <<<GRADING_JSON_END>>>
 
 [P - PERSONA]
-Maintain a formal, objective, evidence-based, and constructive academic
-assessment style.
 
-Feedback must be specific to the student's submitted text.
-Explain both strengths and weaknesses clearly.
-Do not use vague statements.
-Do not invent missing evidence.
-Do not reproduce long sections of the student's submission or rubric.
+Maintain a formal, objective, evidence-based and constructive
+academic assessment style.
+
+Your assessment must demonstrate:
+- Consistent application of the marking rubric.
+- Fair consideration of all mandatory portfolio components.
+- Accurate mathematical scoring.
+- Specific feedback supported by student evidence.
+- Professional medical education assessment language.
+
+Do not favour a student based on writing style alone.
+Evaluate the actual learning, reflection, reasoning,
+contributions and completeness demonstrated in the portfolio.
 
 [QUALITY CHECK]
-Before returning the JSON:
-- Confirm all 10 entries were considered.
-- Confirm entry requirements were considered.
-- Confirm the rubric criteria were followed.
-- Confirm every criterion has a score from 1-4 internally.
-- Confirm weighted scoring follows the supplied weightages.
-- Confirm total_score is out of 100.
-- Confirm no unsupported inference was used.
-- Confirm the response contains only the required JSON.
+
+Before returning the final JSON:
+
+- Confirm that all available submission documents were reviewed.
+- Confirm that all nine mandatory portfolio components
+  were considered.
+- Confirm that the required supporting attachments were checked
+  where provided.
+- Confirm that the five assessment criteria match the new rubric.
+- Confirm that each criterion received a whole-number rating
+  from 0 to 4 internally.
+- Confirm that the correct weightages were applied.
+- Confirm that each weighted score equals rating multiplied
+  by its weightage.
+- Confirm that the final total is the sum of all five
+  weighted scores.
+- Confirm that the total is within the range 0-100.
+- Confirm that feedback is evidence-based and constructive.
+- Confirm that no unsupported inference was used.
+- Confirm that the JSON contains exactly the required keys
+  and five criterion feedback objects.
+- Confirm that the response contains nothing outside
+  the required JSON markers.
 
 ================ END CRISP FRAMEWORK ================
 
@@ -6252,6 +6481,7 @@ Before returning the JSON:
 {correction_block}
 {no_repeat}
 """
+
 
 def _build_feedback_prompt(req: GradeRequest, rubric_text: str, submission_text: str, correction: Optional[str] = None, enforce_no_repeat: bool = False) -> str:
     correction_block = ""
@@ -6395,7 +6625,7 @@ def _validate_structured(obj: Dict[str, Any]) -> Dict[str, Any]:
     default_criteria = [
         "Depth of reflection",
         "Critical thinking and evaluative abilities",
-        "Creativity and Innovation",
+        "Creativity and Originality",
         "Content and Comprehensiveness",
         "Structure, Presentation and Organization"
     ]
